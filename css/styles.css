@@ -1,0 +1,250 @@
+@import url('faqs.css');
+@import url('buttons.css');
+
+@media screen and (max-width: 767px) {
+    .pattern_bg_light,
+    .pattern_bg_dark {
+        display: none;
+    }
+}
+
+
+.split {
+    word-break: keep-all;
+}
+
+.split .line-mask,
+.split .line {
+    position: relative !important;
+    width: auto !important;
+    display: inline-block !important;
+    /* white-space: nowrap !important; */
+}
+
+/* p.split .line-mask,
+p.split .line {
+    position: unset;
+    width: unset;
+    display: block !important;
+} */
+
+.transition_curtain {
+    height: 0vh;
+    display: flex;
+    transition: all .5s ease-out;
+    transition-delay: 500ms;
+    overflow: overlay;
+    width: 100vw;
+}
+
+.content-loading .transition_curtain {
+    height: 100vh;
+}
+
+.animate-out .transition_curtain {
+    top: auto;
+    bottom: 0;
+    height: 100vh;
+}
+
+.animate-out,
+.content-loading {
+    overflow: clip;
+}
+
+.page-wrapper {
+    overflow-x: clip;
+}
+
+.main-wrapper,
+.navbar-wrapper {
+    width: 100vw;
+    /* overflow: clip; */
+}
+
+/* this size relates tp 1920px wide screens */
+.container-large {
+    max-width: 120rem;
+}
+
+.pin-spacer {
+    pointer-events: none;
+}
+
+.pin-spacer > * {
+    pointer-events: initial;
+}
+
+/*
+*   HP HERO TEXT
+*/
+@media screen and (max-width: 480px) {
+    .hp-hero-content .max-width-xlarge-55-75-rem.mobile-custom {
+        max-width: 14.5rem;
+    }
+}
+
+
+/*
+*   BLINK effect
+*/
+.blink {
+    animation: blink 1.5s infinite;
+}
+
+/* @keyframes blink {
+    0%, 74% { opacity: 1; }
+    75%, 100% { opacity: 0; }
+} */
+
+@keyframes blink {
+    0% { opacity: 1; }
+    35% { opacity: 0; }
+    65% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/*
+*   CODING PAGE
+*/
+
+/* NAV */
+.cd_content_nav.hidden {
+    opacity: 0;
+}
+
+.mobile_nav_display_item.active {
+    opacity: 1;
+}
+
+.cd_content_nav_container .cd_content_nav {
+    transition: opacity .6s ease, padding .25s ease;
+    padding-top: 2.625rem;
+}
+
+.cd_content_nav_container .cd_content_nav.collapsed {
+    padding-top: 3.825rem;
+}
+
+.cd_content_nav_container .cd_content_nav .cd_nav_item .divider-horizontal {
+    transition-delay: .2s;
+    transition: width .5s ease;
+}
+
+.cd_content_nav_container .cd_content_nav .cd_nav_item .divider-horizontal::before {
+    content: '';
+    width: 0%;
+    height: 1px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: white;
+    transition: width 0.3s ease, opacity .3s ease;
+}
+
+.cd_content_nav_container .cd_content_nav .cd_nav_item .text-style-overline:not(h2) {
+    position: absolute;
+    transition: opacity 0.3s ease;
+    transition-delay: .15s;
+}
+
+.cd_content_nav_container .cd_content_nav .cd_nav_item h2 {
+    padding-left: 1.6rem;
+    transition: padding 800ms ease, opacity .5s ease;
+}
+
+.cd_content_nav_container .cd_content_nav .cd_nav_item.active {
+    padding-bottom: 5.625rem;
+}
+
+.cd_content_nav_container .cd_content_nav .cd_nav_item.active .text-style-overline,
+.cd_content_nav_container .cd_content_nav .cd_nav_item.active h2 {
+    opacity: 1;
+}
+
+.cd_content_nav_container .cd_content_nav .cd_nav_item.active .divider-horizontal::before {
+    width: 100%
+}
+
+.cd_content_nav_container .cd_content_nav.collapsed .cd_nav_item {
+    padding: 0;
+    padding-bottom: .75rem;
+}
+
+.cd_content_nav_container .cd_content_nav.collapsed .cd_nav_item .divider-horizontal {
+    width: 0%;
+}
+
+.cd_content_nav_container .cd_content_nav.collapsed .cd_nav_item .divider-horizontal::before {
+    opacity: 0;
+}
+
+.cd_content_nav_container .cd_content_nav.collapsed .cd_nav_item h2 {
+    padding-left: 0;
+}
+
+.cd_content_nav_container .cd_content_nav.collapsed .cd_nav_item .text-style-overline.text-style-overline:not(h2) {
+    opacity: 0;
+}
+
+.cd_content_nav_container .cd_content_nav.collapsed .cd_nav_item.active .text-style-overline,
+.cd_content_nav_container .cd_content_nav.collapsed .cd_nav_item.active h2 {
+    opacity: .6;
+}
+
+
+
+/* NEW Slide Scroll */
+@media screen and (min-width: 767px) {
+    .cd_main_content {
+        max-height: calc(100svh - 6rem);
+    }
+
+    .cd_main_content .section_faq3-2 {
+        min-height: calc(100svh - 6rem);
+    }
+
+    .cd_main_content .section_faq3-2:last-child {
+        height: calc(100svh - 6rem);
+    }
+}
+
+
+/* 
+.navbar-wrapper,
+.section_hp_hero > .padding-global,
+.pattern_bg_light,
+.spline_embed,
+.border-lottie-container-wrapper,
+.preloader {
+    display: none;
+} */
+
+
+.section_cd_content_mobile_nav_display_container {
+    z-index: 98;
+}
+
+
+
+/* SPLINE MODEL TIMING FIX WITH BOX CONTENT */
+.hp_bg_img_container {
+    height: 30rem;
+    margin-top: -15rem;
+}
+
+.section_faq3 {
+    min-height: 60rem;
+}
+
+/* Spline exception for common macbook sizes (16:10) */
+@media screen and (width: 1440px) and (height: 900px) {
+    .hp_bg_img_container {
+        height: 30rem;
+        margin-top: 10rem;
+    }
+
+    .section_faq3 {
+        min-height: 45rem;
+    }
+}
